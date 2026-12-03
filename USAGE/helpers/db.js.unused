@@ -1,0 +1,29 @@
+const config = require('config');
+const { Pool } = require('pg');
+const fs = require('fs');
+const path = require('path');
+
+const configuration = {
+  user: config.get('db.user'),
+  password: config.get('db.password'),
+  host: config.get('db.host'),
+  database: config.get('db.database'),
+  port: config.get('db.port'),
+  ssl: {
+    ca: fs.readFileSync(path.resolve(__dirname, '../certs/us-gov-west-1-bundle.pem')).toString()
+  }
+};
+
+const pool = new Pool(configuration);
+
+module.exports = {
+  async query (text, params) {
+    const client = await pool.connect();
+    try {
+      return client.query(text, params);
+    }
+    finally {
+      client.release();
+    }
+  }
+};

@@ -1,0 +1,30 @@
+{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+        "originator": {
+            "service_key": "1122",
+            "tsid": "Clonsenss",
+            "caller_id": "8065474836"
+        },
+        "fax_recipient": {
+            "name": "Consensus Global LLC Inc.",
+            "company": "Consensus Cloud Solutions ",
+            "fax_number": "8065474836",
+            "cover_page": {
+                "subject": "Fax 敏捷Mǐnjié Subject",
+                "message": "Message goes here",
+                "suppress_cover_page": false
+            }
+        },
+        "fax_documents": [
+            "1Page.pdf"
+        ],
+        "retry_policy": {
+            "interval_sec": 60,
+            "max_retry": 5,
+            "max_retry_connect": 3,
+            "max_retry_noconnect": 2,
+            "retry_page_policy": "RESUME"
+        }
+    }
+}

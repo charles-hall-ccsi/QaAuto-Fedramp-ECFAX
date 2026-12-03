@@ -1,0 +1,11 @@
+.idea/
+node_modules/
+reports/
+mochawesome-report/
+.env
+.DS_STORE
+.vscode
+coverage
+.nyc_output
+package-lock.json
+**/ivalice_out/

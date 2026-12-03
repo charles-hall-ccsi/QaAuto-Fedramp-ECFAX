@@ -1,0 +1,20 @@
+{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+        "originator": {
+            "service_key": "1122"
+        },
+        "fax_recipient": {
+            "name": "Bruce Wayne",
+            "company": "Wayne Industries",
+            "fax_number": "18065474836",
+            "cover_page": {
+                "subject": "Fax 敏捷Mǐnjié Subject",
+                "message": "Message goes here"
+            }
+        },
+        "fax_documents": [
+            "Basic Shapes.vsd"
+        ]
+    }
+}

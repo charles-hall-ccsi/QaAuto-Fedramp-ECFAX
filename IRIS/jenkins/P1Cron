@@ -1,0 +1,87 @@
+def REPORT_NAME = "${params.ENVIRONMENT.toString().toUpperCase()}-ExecutionReport"
+
+SLACK_CHANNEL = "#account-config-api-automated-tests"
+
+pipeline {
+    agent {
+        label "linux_myfax"
+    }
+    tools {
+        nodejs "12.14.1"
+    }
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+    }
+    parameters {
+        choice(
+            choices: ["dev"],
+            description: "What environment?",
+            name: 'ENVIRONMENT'
+        )
+    }
+    triggers {
+        parameterizedCron('''
+            0 5 * * * %ENVIRONMENT=dev;
+        ''')
+    }
+    environment {
+        NODE_TLS_REJECT_UNAUTHORIZED = 0
+        NODE_ENV = get_param_value(params.ENVIRONMENT)
+        ACCOUNT_CONFIG_API_TOKEN = credentials("${get_param_value(params.ENVIRONMENT)}_account_config_api_token")
+        ACCOUNT_CONFIG_DB_CREDENTIALS = credentials("${get_param_value(params.ENVIRONMENT)}_account_config_db_credentials")
+        REPORTS_DIR = "reports"
+        REPORT_FILE_NAME = "P1_PRIORITY_TESTS"
+        TESTMAIL_NAMESPACE = credentials("testmail_namespace")
+        TESTMAIL_API_KEY = credentials("testmail_api_key")
+    }
+    stages {
+        stage("Install Modules") {
+            steps {
+                script {
+                    sh "npm install"
+                }
+            }
+        }
+        stage("P1 Test Suite") {
+            steps {
+                script {
+                    try {
+                        sh "npx mocha -f p1_priority"
+                    } catch (e) {
+                        currentBuild.result = 'UNSTABLE'
+                    }
+                }
+            }
+        }
+        stage("Generate Report") {
+            steps {
+                echo "Finished Running test suite. Lets generate report now."
+            }
+            post {
+                always {
+                    publishHTML (target: [
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: "${REPORTS_DIR}",
+                        reportFiles: "${REPORT_FILE_NAME}.html",
+                        reportName: "${REPORT_NAME}"
+                    ])
+                    dir("${REPORTS_DIR}") {
+                        deleteDir()
+                    }
+                    script {
+                        def message = """FINISHED ${JOB_NAME} in ${env.NODE_ENV.toString().toUpperCase()} environment (Build: ${env.BUILD_DISPLAY_NAME})
+                            |<${env.BUILD_URL}${REPORT_NAME}/|Mochawesome Report Link> """.stripMargin()
+                        def color = (currentBuild.result == 'UNSTABLE') ? 'danger' : 'good';
+                        slackSend channel: SLACK_CHANNEL, color: color, message: message
+                    }
+                }
+            }
+        }
+    }
+}
+
+def get_param_value(value) {
+    return value
+}

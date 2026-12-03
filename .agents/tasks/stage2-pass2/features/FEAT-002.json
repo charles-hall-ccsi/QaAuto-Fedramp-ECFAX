@@ -1,0 +1,28 @@
+﻿{
+    "id":  "FEAT-002",
+    "type":  "refactor",
+    "description":  "http.js: shared/http/ createHttp(profile) with pluggable agent, error strategy, timeout, multipart style, logs-flag, tokens, metrics; six helpers/http.js become wrappers (plan items 4-5). Depends on FEAT-001 (wrappers pass require(\u0027./utils\u0027).logObject). Independent of FEAT-003. Do not unify error classes.",
+    "status":  "completed",
+    "steps":  [
+                  "Read plan.md items 4-5 and Digest; read context.json.",
+                  "Create shared/http/agent-manager.js (HttpAgentManager moved verbatim from USAGE/helpers/http.js lines 14-63).",
+                  "Create shared/http/error-strategies.js: raw (ACS/INBOUND), rawResponse (NOTIFICATION), eapi (EAPI details log + rawResponse + time), apiError (IRIS, shared/errors errorHandler.APIError), usage (USAGE, frameworkErrors.ApiError + rawResponse). Bodies moved verbatim from the originals.",
+                  "Create shared/http/index.js: createHttp({ logObject, getAgent, defaultTimeout, multipartStyle: \u0027attach\u0027|\u0027files\u0027, logsFlag, requestLogExtras, errorStrategy, metrics, tokens }) returning request and optionally requestToken/requestEAPIToken; globalAgent.bootstrap() once at module load; keep XML parse block, .timeout({deadline}), response.time, Response log; USAGE metrics wrapper (ErrorMetrics.recordApiCall + logger.error(\u0027HTTP request failed\u0027)) only when metrics is true.",
+                  "Rewrite ACS/INBOUND/IRIS/NOTIFICATION/EAPI/USAGE helpers/http.js as wrappers exporting exactly: ACS/INBOUND/IRIS {request}; NOTIFICATION {request, requestToken}; EAPI {request, requestToken, requestEAPIToken}; USAGE {request, requestToken, HttpAgentManager}. Keep request() parameter names and defaults (timeouts 120000 for ACS/EAPI/INBOUND/IRIS, 240000 for NOTIFICATION/USAGE; files = [] vs attach).",
+                  "Do not edit any other file; USAGE\u0027s getAgent must stay lazy (HttpAgentManager.getInstance().getAgent() per call)."
+              ],
+    "acceptance_criteria":  [
+                                "each module\u0027s helpers/http.js exports exactly the baseline names with equal function.length",
+                                "logs:false suppresses logging in ACS/INBOUND/IRIS and is ignored in EAPI/NOTIFICATION/USAGE as before",
+                                "IRIS returns/throws APIError; USAGE throws ApiError and records ErrorMetrics; EAPI errors carry time; NOTIFICATION returns rawResponse when present; ACS/INBOUND return/throw the raw error",
+                                "npm run syntax-check passes"
+                            ],
+    "verification":  [
+                         "npm run syntax-check",
+                         "per module (cwd = module folder, NODE_ENV=gctest): node -e \"require(\u0027./helpers/http\u0027)\" and compare names/lengths to baseline-exports.json",
+                         "differential check against the backup original with a local http server or stubbed superagent for 200, 500 with allowErrors true/false, timeout, multipart in both styles, xml, tokens, logs flag (quick pass; the full matrix is FEAT-004)",
+                         "npx eslint shared/http and the six helpers/http.js: no errors beyond code moved verbatim"
+                     ],
+    "blocked_reason":  null,
+    "findings":  "Created shared/http/{index.js (createHttp), error-strategies.js (raw, rawResponse, eapi, apiError, usage), agent-manager.js (HttpAgentManager verbatim)}; rewrote the six helpers/http.js as wrappers (exports/lengths equal the originals). Verification: npm run syntax-check 569/569 OK; npx eslint shared/http + 6 wrappers: 0 errors (BOMs stripped; files UTF-8 no BOM); differential harness (original from backup vs wrapper, stubbed superagent, cwd=module, NODE_ENV=gctest): 0 diffs in ACS 13, EAPI 18, INBOUND 13, IRIS 13, NOTIFICATION 16, USAGE 16 cases (200, 500 allow/throw, logs:false, rawResponse, timeout, multipart attach/files, xml type/responseType, tokens, EAPI token; compared return/throw class+message+status, superagent call sequence, logObject calls); USAGE ErrorMetrics recorded in both and HttpAgentManager destroyInstance re-creates the agent lazily; export names/lengths match. dry-run:offline not run in this step (not in FEAT-002 verification). Notes for later steps: tokens option is a string, not boolean: requestToken \u0027headersFirst\u0027 (EAPI: set then type) or \u0027typeFirst\u0027 (NOTIFICATION/USAGE: type then set), requestEAPIToken true; request() now has one superset parameter list (files and attach both accepted, ignored per style); each createHttp call without getAgent makes its own https.Agent({family:4}); USAGE getAgent stays lazy via HttpAgentManager.getInstance(); wrappers require ./utils for logObject (FEAT-001 wrappers) and USAGE wrapper imports HttpAgentManager from shared/http/agent-manager. Not verified offline: real TLS/proxy via global-agent, live HTTP. Temp harness deleted; no git used; no other files edited. Report item: FEAT-004 should note these."
+}

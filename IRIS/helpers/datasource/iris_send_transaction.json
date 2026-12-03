@@ -1,0 +1,21 @@
+{
+  "workflow_name": "ecfax-send",
+  "job_data": {
+    "transaction_id": "bb7d12fd-bcf2-4f03-8998-482443494d41",
+    "originator": {
+      "service_key": "1000077"
+    },
+    "fax_recipient": {
+      "name": "John Doe",
+      "company": "Test company",
+      "fax_number": "14159073093",
+      "cover_page": {
+        "subject": "Subject test fax",
+        "message": "Message test fax"
+      }
+    },
+    "fax_documents": [
+      "1page.pdf"
+    ]
+  }
+}

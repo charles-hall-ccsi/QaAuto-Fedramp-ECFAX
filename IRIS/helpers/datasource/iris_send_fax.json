@@ -1,0 +1,24 @@
+{
+  "subjectId": "d9d09901-7e89-4a80-bfdd-eeb2776f9c35",
+  "subjectType": "USER",
+  "roles": [
+    "ADMIN"
+  ],
+  "firstName": "vijaykumar",
+  "lastName": "sankaran",
+  "email": "vijaykumar.sankaran@consensus.com",
+  "accountId": "5eb8674e-762e-4b9f-b035-e713f9344aeb",
+  "subscriptions": [
+    {
+      "subscriptionId": "74267e4a-81e3-4a93-93ed-e502e7ea5cd2",
+      "serviceKey" : "1000180",
+      "type": "FAX_OUTBOUND"
+    },
+    {
+      "subscriptionId": "817525d2-0757-422c-a5bf-9f6a0079b466",
+      "serviceKey" : "1000181",
+      "type": "FAX_INBOUND"
+    }
+  ],
+  "tenantId": "ba38c2ac-186b-4f03-b7f9-626d4464a2dc"
+}

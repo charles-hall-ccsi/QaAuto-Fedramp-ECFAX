@@ -1,0 +1,42 @@
+[{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+      "originator": {
+        "service_key": "1000077",
+        "tsid": "I am t machine",
+        "caller_id": "17327054245"
+      },
+      "fax_recipient": {
+        "name": "Bruce Wayne",
+        "fax_number": "14159073093",
+        "cover_page": {
+          "subject": "Membership drive",
+          "message": "How about a bat themed hero?"
+        }
+      },
+      "fax_documents": [
+        "validPdf.pdf"
+      ]
+    }
+  },
+  {
+    "workflow_name": "ecfax-send",
+    "job_data": {
+      "originator": {
+        "service_key": "10136",
+        "tsid": "I am t sending ",
+        "caller_id": "17327054245"
+      },
+      "fax_recipient": {
+        "name": "Barry Allen",
+        "fax_number": "18065474861",
+        "cover_page": {
+          "subject": "Membership drive",
+          "message": "How about a color black themed hero?"
+        }
+      },
+      "fax_documents": [
+        "validPdf.pdf"
+      ]
+    }
+  }]

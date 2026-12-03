@@ -1,0 +1,153 @@
+import net.sf.json.JSONArray;
+import net.sf.json.JSONObject;
+
+def REPORT_FILES_ARRAY = []
+def REPORT_NAME = "${params.ENVIRONMENT.toString().toUpperCase()}-ExecutionReport"
+JSONArray attachments = new JSONArray();
+
+pipeline {
+    agent {
+        label "linux_eapi"
+    }
+    tools {
+        nodejs "12.14.1"
+    }
+    parameters {
+        string(
+            defaultValue: null,
+            description: "Type in TestRail Run ID if you want test results to be automatically uploaded (e.g. 'R123' or '123')",
+            name: "TRID"
+        )
+        choice(
+            choices: ["dev"],
+            description: "What environment?",
+            name: "ENVIRONMENT"
+        )
+        booleanParam(
+            defaultValue: false,
+            description: "Smoke test suite",
+            name: "P1_PRIORITY_TESTS"
+        )
+        booleanParam(
+            defaultValue: false,
+            description: "Regression test suite",
+            name: "REGRESSION_TESTS"
+        )
+    }
+    environment {
+        NODE_TLS_REJECT_UNAUTHORIZED = 0
+        NODE_ENV = get_param_value(params.ENVIRONMENT)
+        OUTBOUND_SERVICE_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_outbound_service_key")
+        INBOUND_SERVICE_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_inbound_service_key")
+        API_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_api_key")
+        FSTOR_TOKEN = credentials("${get_param_value(params.ENVIRONMENT)}_fstor_token")
+        ANOTHER_API_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_another_api_key")
+        ANOTHER_SERVICE_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_another_service_key")
+        INACTIVE_API_KEY = credentials("${get_param_value(params.ENVIRONMENT)}_inactive_api_key")
+        REPORTS_DIR = "reports"
+        TESTRAIL_RUN_ID = get_param_value(params.TRID)
+        TESTRAIL_HOST = "https://testrail.j2noc.com"
+        TESTRAIL_CREDENTIALS = credentials("qaall_testrail_credentials")
+    }
+    stages {
+        stage("Install Modules") {
+            steps {
+                script {
+                    sh "npm install"
+                    def message = """START ${JOB_NAME} in ${env.NODE_ENV.toString().toUpperCase()} environment (Build: ${env.BUILD_DISPLAY_NAME})
+                    |Build URL: ${env.BUILD_URL}""".stripMargin()
+                }
+            }
+        }
+        stage("P1 Priority Test Suite") {
+            when {
+                expression { params.P1_PRIORITY_TESTS ==~ /(?i)(Y|YES|T|TRUE|ON|RUN)/ }
+            }
+            environment {
+                SUITE_TAG = "@smoke"
+                REPORT_FILE_NAME = "P1_PRIORITY_TESTS"
+            }
+            steps {
+                script {
+                    REPORT_FILES_ARRAY.push("${env.REPORT_FILE_NAME}.html")
+                    execute_tests(attachments);
+                }
+            }
+        }
+        stage("Regression Suite") {
+            when {
+                expression { params.REGRESSION_TESTS ==~ /(?i)(Y|YES|T|TRUE|ON|RUN)/ }
+            }
+            environment {
+                SUITE_TAG = "@regression"
+                REPORT_FILE_NAME = "REGRESSION_TESTS"
+            }
+            steps {
+                script {
+                    REPORT_FILES_ARRAY.push("${env.REPORT_FILE_NAME}.html")
+                    execute_tests(attachments);
+                }
+            }
+        }
+        stage("Generate Report") {
+            when {
+                expression {
+                    params.P1_PRIORITY_TESTS ==~ /(?i)(Y|YES|T|TRUE|ON|RUN)/ ||
+                    params.REGRESSION_TESTS ==~ /(?i)(Y|YES|T|TRUE|ON|RUN)/
+                }
+            }
+            steps {
+                echo "Finished Running test suites. Lets generate concatenated report now."
+            }
+            post {
+                always {
+                    publishHTML (target: [
+                        allowMissing: false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll: true,
+                        reportDir: "${REPORTS_DIR}",
+                        reportFiles: "${REPORT_FILES_ARRAY.join(",")}",
+                        reportName: "${REPORT_NAME}"
+                    ])
+                    dir("${REPORTS_DIR}") {
+                        deleteDir()
+                    }
+                    script {
+                           def message = """FINISHED ${JOB_NAME} in ${env.NODE_ENV.toString().toUpperCase()} environment (Build: ${env.BUILD_DISPLAY_NAME})
+                           |<${env.BUILD_URL}${REPORT_NAME}/|Mochawesome Report Link>
+                           |Quick results overview:""".stripMargin()
+                           def color = (currentBuild.result == 'UNSTABLE') ? '#C5C525' : 'good';
+
+                           if (env.TESTRAIL_RUN_ID) {
+                           def status = sh (
+                           script: """curl '${env.TESTRAIL_HOST}/index.php?/api/v2/get_run/${env.TESTRAIL_RUN_ID}' \
+                                   -H 'Content-Type: application/json' \
+                                   -u '${env.TESTRAIL_CREDENTIALS_USR}:${env.TESTRAIL_CREDENTIALS_PSW}' \
+                                   -k -s -o /dev/null -w '%{http_code}'""",
+                                   returnStdout: true
+                                   )
+                           }
+                    }
+                }
+            }
+        }
+    }
+}
+
+def get_param_value(value) {
+    return value
+}
+
+def execute_tests(attachments) {
+    JSONObject attachment = new JSONObject();
+    try {
+        sh "npx mocha -f '${env.SUITE_TAG}'"
+        attachment.put("text", "${env.REPORT_FILE_NAME} - :heavy_check_mark:PASSED".toString());
+        attachment.put('color', 'good');
+    } catch (e) {
+        currentBuild.result = 'UNSTABLE'
+        attachment.put("text", "${env.REPORT_FILE_NAME} - :x:FAILED".toString());
+        attachment.put('color', 'danger');
+    }
+    attachments.add(attachment);
+}

@@ -1,0 +1,23 @@
+{
+  "workflow_name": "ecfax-send",
+  "job_data": {
+    "originator": {
+      "service_key": "2004573"
+    },
+    "fax_recipient": {
+      "name": "Bruce Wayne",
+      "company": "Wayne Industries",
+      "fax_number": "18065474836",
+      "cover_page": {
+        "subject": "Fax notmultibyte Subject",
+        "message": "Message goes here"
+      }
+    },
+    "fax_documents": [
+      "validPdf.pdf"
+    ],
+    "fstor": {
+      "repository_id": "242cf005-d5fd-413a-8102-152f7c14ff5d"
+    }
+  }
+}

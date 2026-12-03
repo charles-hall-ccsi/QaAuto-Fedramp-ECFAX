@@ -1,0 +1,13 @@
+{
+  "reporterEnabled": "mocha-junit-reporter, mochawesome",
+  "mochaJunitReporterReporterOptions": {
+    "mochaFile": "reports/file.xml",
+    "includePending": true,
+    "outputs": true
+  },
+  "mochawesomeReporterOptions": {
+    "reportDir": "reports/mochawesome",
+    "consoleReporter": "none",
+    "quiet": true
+  }
+}

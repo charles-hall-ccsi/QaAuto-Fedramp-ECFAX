@@ -1,0 +1,56 @@
+[
+   {
+      "workflow_name":"ecfax-send",
+      "job_data":{
+         "originator":{
+            "service_key":"1000251"
+         },
+         "fax_recipient":{
+            "name":"Bruce Wayne",
+            "company":"Wayne Industries",
+            "fax_number":"12056915218",
+            "cover_page":{
+               "subject":"How are you?",
+               "message":"Sending a message Consensus."
+            }
+         },
+         "fax_documents":[
+            "validPdf.pdf"
+         ],
+         "retry_policy":{
+            "interval_sec":60,
+            "max_retry":5,
+            "max_retry_connect":3,
+            "max_retry_noconnect":2,
+            "retry_page_policy":"RESUME_WITH_FIRST_PAGE"
+         }
+      }
+   },
+   {
+      "workflow_name":"ecfax-send",
+      "job_data":{
+         "originator":{
+            "service_key":"1000251"
+         },
+         "fax_recipient":{
+            "name":"Bruce Wayne",
+            "company":"Wayne Industries",
+            "fax_number":"12056915218",
+            "cover_page":{
+               "subject":"How are you?",
+               "message":"Sending a message Consensus."
+            }
+         },
+         "fax_documents":[
+            "validPdf.pdf"
+         ],
+         "retry_policy":{
+            "interval_sec":60,
+            "max_retry":5,
+            "max_retry_connect":3,
+            "max_retry_noconnect":2,
+            "retry_page_policy":"RESUME_WITH_FIRST_PAGE"
+         }
+      }
+   }
+]

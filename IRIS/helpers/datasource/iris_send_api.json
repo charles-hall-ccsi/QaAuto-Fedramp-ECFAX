@@ -1,0 +1,29 @@
+{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+        "originator": {
+            "service_key": "1122",
+            "fax_back_number": "5558675309"
+        },
+        "fax_recipient": {
+            "name": "Bruce Wayne",
+            "company": "Wayne Industries",
+            "fax_number": "18065474836",
+            "cover_page": {
+                "subject": "This is a test subject for big paragraph to validate whether its works as expected",
+                "message": "This is a test message for big paragraph to validate whether its works as expected"
+            }
+        },
+        "fax_documents": [
+            "validPdf.pdf"
+        ],
+		"retry_policy": {
+            "interval_sec": 20,
+            "max_retry": 1,
+            "max_retry_connect": 1,
+            "max_retry_noconnect": 1,
+            "retry_page_policy": "RESUME"
+          }
+		
+    }
+}

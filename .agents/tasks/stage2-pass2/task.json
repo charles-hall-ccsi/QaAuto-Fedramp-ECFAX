@@ -1,0 +1,7 @@
+{
+  "task_id": "stage2-pass2",
+  "task_description": "Unify http.js, utils.js and testrail.js of ACS, EAPI, INBOUND, IRIS, NOTIFICATION, USAGE into shared/ factories with per-module profiles; helpers become thin wrappers keeping every export. Offline differential verification and report at .agents/tasks/stage2-pass2-report.md.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

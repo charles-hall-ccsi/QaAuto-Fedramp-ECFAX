@@ -1,0 +1,27 @@
+﻿{
+    "id":  "FEAT-004",
+    "type":  "test",
+    "description":  "Full offline differential verification and the report (plan item 8). Depends on FEAT-001, FEAT-002, FEAT-003. Writes C:\\Github\\QaAuto-Fedramp-ECFAX\\.agents\\tasks\\stage2-pass2-report.md.",
+    "status":  "completed",
+    "steps":  [
+                  "Read plan.md item 8, baseline-exports.json and the FEAT-001..003 findings.",
+                  "Write throwaway scripts in %TEMP%\\stage2-pass2-harness; for each module (cwd = module folder, NODE_ENV=gctest, SKIP_HOOKS=1) load the ORIGINAL helper from the backup folder compiled under its original path via Module.prototype._compile, and compare with the new wrapper: exports/arity vs baseline for all 18 helpers; utils (waitUntil, replacer via obfuscateSensitiveData, isTrue, pages count, randomInt, serialization of circular object, defaults); http (local server or stubbed superagent: 200, 500 allowErrors true/false, timeout, multipart both styles, xml, requestToken/requestEAPIToken, logs flag, IRIS APIError, EAPI error time, USAGE ErrorMetrics counters, ApiError and HttpAgentManager singleton/destroyInstance); testrail (testrail-api stubbed: addResult dedup, buildResult/buildResultComment for capturedDataObjects and context/logs, uploadResults legacy run_id, INBOUND sort, NOTIFICATION/USAGE clear and summary counts, createTestRun name per module, plan resolution and scopeRunToProfile via NODE_CONFIG with target_plan_id set, replace and merge, notReplace vs equalsMerge with a non-standard scope_mode, available()).",
+                  "Run npm run syntax-check and npm run dry-run:offline (timeout \u003e= 900000 ms or background; expect 6/6) and eslint on shared/utils.js, shared/http, shared/testrail.js and the 18 wrappers.",
+                  "Fix any seam found in shared/ or wrappers (re-run the harness).",
+                  "Write .agents/tasks/stage2-pass2-report.md: per helper what moved, wrapper files, every difference and resolution (profile option / unified / bug fix, including getEnvLabel config.has, ACS comment union, addResult arity, INBOUND+IRIS \u0027ACS\u0027 run name), export lists before/after, offline results, behaviors NOT verified offline (live auth, real TLS/proxy via global-agent, real TestRail responses, USAGE pooling under load, full suites) and what a live run per module should confirm, open points (error-class unification and signatures, standardizing timeouts/isTrue/truncation/pooling/comment fields, run name, any difference not preserved), short summary.",
+                  "Delete %TEMP%\\stage2-pass2-harness and any other temp scripts."
+              ],
+    "acceptance_criteria":  [
+                                "harness prints a modules x helpers x checks matrix with no unexpected difference; every intended difference is listed in the report",
+                                "npm run syntax-check passes for all files; npm run dry-run:offline reports 6/6 modules loaded cleanly",
+                                "no new lint errors in shared/ or wrappers beyond code moved verbatim",
+                                "the report exists with all sections and states what is not verified offline"
+                            ],
+    "verification":  [
+                         "node %TEMP%\\stage2-pass2-harness\\run-all.js (exit code 0)",
+                         "npm run syntax-check",
+                         "npm run dry-run:offline"
+                     ],
+    "blocked_reason":  null,
+    "findings":  "Harness lives in .agents/tasks/stage2-pass2/harness/ (run-all.js + module-check.js; the %TEMP% copy was deleted, and the harness is kept there so the run can be repeated; run: node C:\\Github\\QaAuto-Fedramp-ECFAX\\.agents\\tasks\\stage2-pass2\\harness\\run-all.js, about 1 minute, exit 0 when clean). Results: 1860 differential checks (original from backup vs wrapper, superagent and testrail-api stubbed, 4 NODE_CONFIG scenarios for testrail), 0 unexpected differences; export names/typeof/length equal baseline-exports.json for all 18 helpers except the intended arity changes (addResult 1-\u003e2 in ACS/INBOUND/IRIS; static buildResult 2-\u003e3 in INBOUND/IRIS). Intended differences (listed in report): ACS comments now include capturedDataObjects (comment union; switch commentSections), other modules render newly allowed fields only when set; getEnvLabel config.has for all; INBOUND and IRIS keep the ACS run name. npm run syntax-check 570/570 OK; npm run dry-run:offline 6/6 modules loaded cleanly; eslint on shared/utils.js, shared/http, shared/testrail.js and the 18 wrappers: 0 new errors, only 2 hits in verbatim-moved code (INBOUND utils.js:247 error, NOTIFICATION utils.js:117 warning). No seam found, no shared/ or wrapper edits in this step. Report written at .agents/tasks/stage2-pass2-report.md. Not verified offline: live auth, real TLS/proxy via global-agent, real TestRail responses, USAGE pooling under load, full suites. Later steps: nothing pending; open points (error-class unification, standardizing timeouts/isTrue/truncation/pooling/comment fields, INBOUND/IRIS run name) are in the report. No git used."
+}

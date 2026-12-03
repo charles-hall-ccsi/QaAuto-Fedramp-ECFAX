@@ -1,0 +1,23 @@
+{
+  "project_type": "Node.js CommonJS QA-automation monorepo (mocha + chai), six modules ACS, EAPI, INBOUND, IRIS, NOTIFICATION, USAGE under C:\\Github\\QaAuto-Fedramp-ECFAX, shared code in shared/. No git, no worktree.",
+  "language": "JavaScript (CommonJS)",
+  "build_system": "No build step. Single root package.json and root node_modules; scripts/run-module.js runs mocha with cwd = module folder.",
+  "test_framework": "mocha 10 with chai; proxyquire and sinon are root devDependencies. No unit tests exist for the helpers; verification is a throwaway differential harness (original from backup vs new wrapper).",
+  "build_command": "npm run syntax-check  (expect 565/565 files OK or more with new shared files)",
+  "test_command": "npm run dry-run:offline  (expect 'dry-run: 6/6 modules loaded cleanly'; takes over 2 minutes, use timeout >= 900000 ms or run in background). Never run live suites; the AWS SSO token is expired. Do not edit .env.",
+  "verification_instructions": "1) syntax-check. 2) dry-run:offline. 3) per-module node scripts with cwd = module folder, NODE_ENV=gctest, SKIP_HOOKS=1: export names/arity equal baseline-exports.json; differential comparison original (from backup, compiled under its original path) vs new wrapper. 4) npx eslint on shared/utils.js shared/http shared/testrail.js and the 18 wrappers: no new errors beyond verbatim-moved code.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows PowerShell. Shell node is v16.9.1 (project targets 20); pass 1 ran under 16.9.1. Do not touch C:\\Github\\QaAuto-Fedramp-* source repos. Do not edit test files, config files, .env or common_libs/index.js unless a re-pointed require is strictly required (then say so in the report). ACS/helpers/utils.js contains a non-ASCII dash inside the skipIfNoAws message: preserve the bytes, write files as UTF-8, copy do not retype. Throwaway scripts go in %TEMP% and are deleted afterwards.",
+  "contribution_requirements": "Shared code in shared/, each helper a thin wrapper that keeps every existing export and signature (see pass 1 report .agents/tasks/stage2-report.md). Module-relative requires and process.cwd() data paths must not change. Preserve each module's CURRENT behavior via profile options; do not unify the two error-class families (shared/errors keeps both). Add no npm dependency. Report at .agents/tasks/stage2-pass2-report.md.",
+  "key_patterns": "Pass 1 pattern: shared/db.js exports createDb(options) and each helpers/db.js calls it with the module profile; helpers/logger.js is module.exports = require('../../shared/logger'); helpers/error-handler.js re-exports shared/errors. Original copies are in .agents/tasks/stage2-pass2/backup/<MODULE>/helpers/ after FEAT-001 step 1.",
+  "relevant_files": [
+    "C:\\Github\\QaAuto-Fedramp-ECFAX\\.agents\\tasks\\stage2-pass2\\plan.md (findings and Digest with line numbers: read it)",
+    "C:\\Github\\QaAuto-Fedramp-ECFAX\\.agents\\tasks\\stage2-report.md",
+    "shared/db.js, shared/logger.js, shared/errors/index.js",
+    "<MODULE>/helpers/http.js, utils.js, testrail.js for the six modules",
+    "EAPI/config/constants.js (TESTRAIL paths)",
+    "<MODULE>/helpers/common_libs/index.js (exports config, isBase64, lodash)",
+    "scripts/run-module.js, scripts/dry-run.js, scripts/syntax-check.js"
+  ],
+  "directory_structure": "ACS|EAPI|INBOUND|IRIS|NOTIFICATION|USAGE each with helpers/, config/, test/, globalHooks.js; shared/ (logger.js, db.js, errors/, compare configs); scripts/; .agents/tasks/stage2-pass2/ (plan.md, task.json, context.json, features/, backup/, baseline-exports.json, review.json written by the reviewer)."
+}

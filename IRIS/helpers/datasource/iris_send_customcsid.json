@@ -1,0 +1,23 @@
+{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+        "originator": {
+            "service_key": "1122"
+        },
+        "fax_recipient": {
+            "name": "Joe Bloggs",
+            "company": "Acme Widgets Inc.",
+            "fax_number": "18065474836",
+            "cover_page": {
+                "subject": "This is a test subject for big paragraph to validate whether its works as expected",
+                "message": "This is a test message for big paragraph to validate whether its works as expected"
+            }
+        },
+        "fax_documents": [
+            "1Page.pdf"
+        ],
+        "repository_id": "1831dd44-db60-4000-8c0f1e3e9857b801.pdfuu",
+        "csid": "Test CSID",
+        "caller_id": "1234567890"
+    }
+}

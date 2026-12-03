@@ -1,0 +1,30 @@
+{
+  "workflow_name": "ecfax-send",
+  "job_data":{
+    "originator": {
+      "subscription_id": "<<outboundSubscriptionId>>",
+      "tsid": "<<tsidNew>>",
+      "caller_id": "<<faxNumber>>"
+    },
+    "fax_recipient": {
+      "name":"Consensus Global LLC Inc.",
+      "company":"Consensus Cloud Solutions  ",
+      "fax_number":"<<faxNumber>>",
+      "cover_page":{
+        "subject": "<<subject>>",
+        "message": "<<message>>",
+        "suppress_cover_page": false
+      }
+    },
+    "fax_documents" : [
+      "<<fax_documents>>"
+    ],
+    "retry_policy":{
+       "interval_sec":60,
+       "max_retry":1,
+       "max_retry_connect":1,
+       "max_retry_noconnect":1, 
+       "retry_page_policy":"RESUME_WITH_FIRST_PAGE"
+    }
+  }
+}

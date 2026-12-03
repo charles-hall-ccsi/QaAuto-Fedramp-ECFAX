@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Generate README Documentation",
+  "description": "Creates or updates README with setup and run instructions for the test automation script",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the project structure, package.json, config files, and test files. Generate or update the README.md with comprehensive setup and run instructions including: prerequisites, installation steps, environment configuration, how to run tests, available test suites, and any important notes about the project structure."
+  }
+}

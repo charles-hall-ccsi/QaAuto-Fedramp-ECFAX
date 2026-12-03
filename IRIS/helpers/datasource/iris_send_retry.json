@@ -1,0 +1,31 @@
+{
+  "workflow_name": "ecfax-send",
+  "job_data": {
+    "originator1": {
+      "service_key": "1122"
+    },
+    "fax_recipient": {
+      "name": "Bruce Wayne",
+      "company": "Wayne Industries",
+      "fax_number": "18065474836",
+      "cover_page": {
+        "subject": "Fax Subject",
+        "message": "This is a test fax"
+      }
+    },
+    "fax_documents": [
+      "3pg.pdf",
+      "1page.pdf"
+    ],
+    "retry_configuration": {
+      "connect": {
+        "max_retry": 3,
+        "interval_sec": 160
+      },
+      "non_connect": {
+        "max_retry": 5,
+        "interval_sec": 160
+      }
+    }
+  }
+}

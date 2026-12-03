@@ -1,0 +1,30 @@
+   {
+      "workflow_name":"ecfax-send",
+      "job_data":{
+         "originator":{
+            "email":"charles.hall9@va.gov",
+            "tsid":"20 Character Limit",
+            "caller_id":"12056915218"
+         },
+         "fax_recipient":{
+            "name":"Bruce Wayne",
+            "company":"Wayne Industries",
+            "fax_number":"12056915218",
+            "cover_page":{
+               "subject":"Testing purpose",
+               "message":"Sending a message Consesnsus.",
+               "suppress_cover_page":false
+            }
+         },
+         "fax_documents":[
+            "validPdf.pdf"
+         ],
+         "retry_policy":{
+            "interval_sec":60,
+            "max_retry":5,
+            "max_retry_connect":3,
+            "max_retry_noconnect":2,
+            "retry_page_policy":"RESUME_WITH_FIRST_PAGE"
+         }
+      }
+   }

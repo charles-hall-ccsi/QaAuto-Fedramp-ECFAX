@@ -1,0 +1,23 @@
+{
+    "workflow_name": "ecfax-send",
+    "job_data": {
+    "originator": {
+        "service_key": "1122",
+        "tsid": "Clonsenss",
+    "caller_id": "^d/58675309"
+    },
+    "fax_recipient": {
+    "name": "Fax Recipient",
+    "company": "Company Name",
+    "fax_number": "14159073093",
+    "cover_page": {
+    "subject": "Fax Subject",
+    "message": "This is a test fax",
+    "suppress_cover_page": false
+    }
+    },
+    "fax_documents": [
+    "validPdf.pdf"
+    ]
+    }
+    }

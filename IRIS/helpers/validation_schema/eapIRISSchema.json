@@ -1,0 +1,921 @@
+{
+	"definitions": {},
+	"$schema": "http://json-schema.org/draft-07/schema#", 
+	"$id": "https://example.com/object1654179240.json", 
+	"title": "Root", 
+	"type": "object",
+	"required": [
+		"status",
+		"headers",
+		"body"
+	],
+	"properties": {
+		"status": {
+			"$id": "#root/status", 
+			"title": "Status", 
+			"type": "integer",
+			"examples": [
+				200
+			],
+			"default": 0
+		},
+		"headers": {
+			"$id": "#root/headers", 
+			"title": "Headers", 
+			"type": "object",
+			"required": [
+				"date",
+				"content-type",
+				"transfer-encoding",
+				"connection",
+				"x-correlation-id",
+				"vary",
+				"x-content-type-options",
+				"x-xss-protection",
+				"cache-control",
+				"pragma",
+				"expires",
+				"strict-transport-security",
+				"x-frame-options"
+			],
+			"properties": {
+				"date": {
+					"$id": "#root/headers/date", 
+					"title": "Date", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"Thu, 02 Jun 2022 14:12:56 GMT"
+					],
+					"pattern": "^.*$"
+				},
+				"content-type": {
+					"$id": "#root/headers/content-type", 
+					"title": "Content-type", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"application/json"
+					],
+					"pattern": "^.*$"
+				},
+				"transfer-encoding": {
+					"$id": "#root/headers/transfer-encoding", 
+					"title": "Transfer-encoding", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"chunked"
+					],
+					"pattern": "^.*$"
+				},
+				"connection": {
+					"$id": "#root/headers/connection", 
+					"title": "Connection", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"close"
+					],
+					"pattern": "^.*$"
+				},
+				"x-correlation-id": {
+					"$id": "#root/headers/x-correlation-id", 
+					"title": "X-correlation-id", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"9a67b68f-10f6-4a85-bc8e-edd10272765e"
+					],
+					"pattern": "^.*$"
+				},
+				"vary": {
+					"$id": "#root/headers/vary", 
+					"title": "Vary", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+					],
+					"pattern": "^.*$"
+				},
+				"x-content-type-options": {
+					"$id": "#root/headers/x-content-type-options", 
+					"title": "X-content-type-options", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"nosniff"
+					],
+					"pattern": "^.*$"
+				},
+				"x-xss-protection": {
+					"$id": "#root/headers/x-xss-protection", 
+					"title": "X-xss-protection", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"1; mode=block"
+					],
+					"pattern": "^.*$"
+				},
+				"cache-control": {
+					"$id": "#root/headers/cache-control", 
+					"title": "Cache-control", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"no-cache, no-store, max-age=0, must-revalidate"
+					],
+					"pattern": "^.*$"
+				},
+				"pragma": {
+					"$id": "#root/headers/pragma", 
+					"title": "Pragma", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"no-cache"
+					],
+					"pattern": "^.*$"
+				},
+				"expires": {
+					"$id": "#root/headers/expires", 
+					"title": "Expires", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"0"
+					],
+					"pattern": "^.*$"
+				},
+				"strict-transport-security": {
+					"$id": "#root/headers/strict-transport-security", 
+					"title": "Strict-transport-security", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"max-age=31536000 ; includeSubDomains"
+					],
+					"pattern": "^.*$"
+				},
+				"x-frame-options": {
+					"$id": "#root/headers/x-frame-options", 
+					"title": "X-frame-options", 
+					"type": "string",
+					"default": "",
+					"examples": [
+						"DENY"
+					],
+					"pattern": "^.*$"
+				}
+			}
+		}
+,
+		"body": {
+			"$id": "#root/body", 
+			"title": "Body", 
+			"type": "object",
+			"required": [
+				"status",
+				"metadata",
+				"workflow_events"
+			],
+			"properties": {
+				"status": {
+					"$id": "#root/body/status", 
+					"title": "Status", 
+					"type": "object",
+					"required": [
+						"activity",
+						"activity_state",
+						"event_timestamp",
+						"workflow_name",
+						"workflow_state"
+					],
+					"properties": {
+						"activity": {
+							"$id": "#root/body/status/activity", 
+							"title": "Activity", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"iris-router"
+							],
+							"pattern": "^.*$"
+						},
+						"activity_state": {
+							"$id": "#root/body/status/activity_state", 
+							"title": "Activity_state", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"SCHEDULED"
+							],
+							"pattern": "^.*$"
+						},
+						"event_timestamp": {
+							"$id": "#root/body/status/event_timestamp", 
+							"title": "Event_timestamp", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"2022-06-02T14:12:52.916Z"
+							],
+							"pattern": "^.*$"
+						},
+						"workflow_name": {
+							"$id": "#root/body/status/workflow_name", 
+							"title": "Workflow_name", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"ecfax-send"
+							],
+							"pattern": "^.*$"
+						},
+						"workflow_state": {
+							"$id": "#root/body/status/workflow_state", 
+							"title": "Workflow_state", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"SCHEDULED"
+							],
+							"pattern": "^.*$"
+						}
+					}
+				}
+,
+				"metadata": {
+					"$id": "#root/body/metadata", 
+					"title": "Metadata", 
+					"type": "object",
+					"required": [
+						"rast_coverpage",
+						"workflow_name",
+						"rast",
+						"job_id",
+						"job_data",
+						"correlation_id",
+						"account_data",
+						"rast_pdf",
+						"fssend",
+						"send_router"
+					],
+					"properties": {
+						"rast_coverpage": {
+							"$id": "#root/body/metadata/rast_coverpage", 
+							"title": "Rast_coverpage", 
+							"type": "object",
+							"required": [
+								"file"
+							],
+							"properties": {
+								"file": {
+									"$id": "#root/body/metadata/rast_coverpage/file", 
+									"title": "File", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"e98a3168-bd78-410b-bd8f-d54b016c207210913268041967187084.pdf"
+									],
+									"pattern": "^.*$"
+								}
+							}
+						}
+,
+						"workflow_name": {
+							"$id": "#root/body/metadata/workflow_name", 
+							"title": "Workflow_name", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"ecfax-send"
+							],
+							"pattern": "^.*$"
+						},
+						"rast": {
+							"$id": "#root/body/metadata/rast", 
+							"title": "Rast", 
+							"type": "object",
+							"required": [
+								"size",
+								"pages",
+								"fax_tiff_file"
+							],
+							"properties": {
+								"size": {
+									"$id": "#root/body/metadata/rast/size", 
+									"title": "Size", 
+									"type": "integer",
+									"examples": [
+										390182
+									],
+									"default": 0
+								},
+								"pages": {
+									"$id": "#root/body/metadata/rast/pages", 
+									"title": "Pages", 
+									"type": "integer",
+									"examples": [
+										13
+									],
+									"default": 0
+								},
+								"fax_tiff_file": {
+									"$id": "#root/body/metadata/rast/fax_tiff_file", 
+									"title": "Fax_tiff_file", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"d8348ec2-d56b-4058-9e71-9571f63a95d5.tiff"
+									],
+									"pattern": "^.*$"
+								}
+							}
+						}
+,
+						"job_id": {
+							"$id": "#root/body/metadata/job_id", 
+							"title": "Job_id", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"fd56eaca-f249-43d0-91b6-776e7e16cc30"
+							],
+							"pattern": "^.*$"
+						},
+						"job_data": {
+							"$id": "#root/body/metadata/job_data", 
+							"title": "Job_data", 
+							"type": "object",
+							"required": [
+								"originator",
+								"fax_recipient",
+								"fax_document",
+								"fstor"
+							],
+							"properties": {
+								"originator": {
+									"$id": "#root/body/metadata/job_data/originator", 
+									"title": "Originator", 
+									"type": "object",
+									"required": [
+										"service_key"
+									],
+									"properties": {
+										"service_key": {
+											"$id": "#root/body/metadata/job_data/originator/service_key", 
+											"title": "Service_key", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"32"
+											],
+											"pattern": "^.*$"
+										}
+									}
+								}
+,
+								"fax_recipient": {
+									"$id": "#root/body/metadata/job_data/fax_recipient", 
+									"title": "Fax_recipient", 
+									"type": "object",
+									"required": [
+										"name",
+										"company",
+										"fax_number",
+										"cover_page"
+									],
+									"properties": {
+										"name": {
+											"$id": "#root/body/metadata/job_data/fax_recipient/name", 
+											"title": "Name", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"Test name"
+											],
+											"pattern": "^.*$"
+										},
+										"company": {
+											"$id": "#root/body/metadata/job_data/fax_recipient/company", 
+											"title": "Company", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"Test company name"
+											],
+											"pattern": "^.*$"
+										},
+										"fax_number": {
+											"$id": "#root/body/metadata/job_data/fax_recipient/fax_number", 
+											"title": "Fax_number", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"15035481932"
+											],
+											"pattern": "^.*$"
+										},
+										"cover_page": {
+											"$id": "#root/body/metadata/job_data/fax_recipient/cover_page", 
+											"title": "Cover_page", 
+											"type": "object",
+											"required": [
+												"from_name",
+												"subject",
+												"message"
+											],
+											"properties": {
+												"from_name": {
+													"$id": "#root/body/metadata/job_data/fax_recipient/cover_page/from_name", 
+													"title": "From_name", 
+													"type": "string",
+													"default": "",
+													"examples": [
+														"Kelsi"
+													],
+													"pattern": "^.*$"
+												},
+												"subject": {
+													"$id": "#root/body/metadata/job_data/fax_recipient/cover_page/subject", 
+													"title": "Subject", 
+													"type": "string",
+													"default": "",
+													"examples": [
+														"Fax µòÅµì╖M╟Énji├⌐ Subject"
+													],
+													"pattern": "^.*$"
+												},
+												"message": {
+													"$id": "#root/body/metadata/job_data/fax_recipient/cover_page/message", 
+													"title": "Message", 
+													"type": "string",
+													"default": "",
+													"examples": [
+														"This is a test fax"
+													],
+													"pattern": "^.*$"
+												}
+											}
+										}
+
+									}
+								}
+,
+								"fax_document": {
+									"$id": "#root/body/metadata/job_data/fax_document", 
+									"title": "Fax_document", 
+									"type": "object",
+									"required": [
+										"file_name"
+									],
+									"properties": {
+										"file_name": {
+											"$id": "#root/body/metadata/job_data/fax_document/file_name", 
+											"title": "File_name", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"009f76a6-e27e-11ec-9415-b74c91a4fafc.PDF"
+											],
+											"pattern": "^.*$"
+										}
+									}
+								}
+,
+								"fstor": {
+									"$id": "#root/body/metadata/job_data/fstor", 
+									"title": "Fstor", 
+									"type": "object",
+									"required": [
+										"repository_id"
+									],
+									"properties": {
+										"repository_id": {
+											"$id": "#root/body/metadata/job_data/fstor/repository_id", 
+											"title": "Repository_id", 
+											"type": "string",
+											"default": "",
+											"examples": [
+												"009f9db7-e27e-11ec-9415-f1bb0a85787f"
+											],
+											"pattern": "^.*$"
+										}
+									}
+								}
+
+							}
+						}
+,
+						"correlation_id": {
+							"$id": "#root/body/metadata/correlation_id", 
+							"title": "Correlation_id", 
+							"type": "string",
+							"default": "",
+							"examples": [
+								"a7172184-ae80-4ccc-a40e-361c0ceffbec"
+							],
+							"pattern": "^.*$"
+						},
+						"account_data": {
+							"$id": "#root/body/metadata/account_data", 
+							"title": "Account_data", 
+							"type": "object",
+							"required": [
+								"account_id",
+								"account_status",
+								"oem_id",
+								"user_id",
+								"user_status",
+								"first_name",
+								"last_name",
+								"service_key",
+								"service_id",
+								"service_type",
+								"service_status",
+								"service_account_flag",
+								"send_csid",
+								"deliver_receipts_option",
+								"send_message_priority",
+								"send_block_flag",
+								"broadcast_receipt_option",
+								"start_timestamp",
+								"end_timestamp",
+								"email_addresses",
+								"service_attributes"
+							],
+							"properties": {
+								"account_id": {
+									"$id": "#root/body/metadata/account_data/account_id", 
+									"title": "Account_id", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"95b4368a-bc7b-43af-b413-a911f9dd4802"
+									],
+									"pattern": "^.*$"
+								},
+								"account_status": {
+									"$id": "#root/body/metadata/account_data/account_status", 
+									"title": "Account_status", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"ACTIVE"
+									],
+									"pattern": "^.*$"
+								},
+								"oem_id": {
+									"$id": "#root/body/metadata/account_data/oem_id", 
+									"title": "Oem_id", 
+									"type": "integer",
+									"examples": [
+										500
+									],
+									"default": 0
+								},
+								"user_id": {
+									"$id": "#root/body/metadata/account_data/user_id", 
+									"title": "User_id", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"a094d0f6-47b2-4308-a3a8-e6c0823a697f"
+									],
+									"pattern": "^.*$"
+								},
+								"user_status": {
+									"$id": "#root/body/metadata/account_data/user_status", 
+									"title": "User_status", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"ACTIVE"
+									],
+									"pattern": "^.*$"
+								},
+								"first_name": {
+									"$id": "#root/body/metadata/account_data/first_name", 
+									"title": "First_name", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"Vijaykumar"
+									],
+									"pattern": "^.*$"
+								},
+								"last_name": {
+									"$id": "#root/body/metadata/account_data/last_name", 
+									"title": "Last_name", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"Sankaran1"
+									],
+									"pattern": "^.*$"
+								},
+								"service_key": {
+									"$id": "#root/body/metadata/account_data/service_key", 
+									"title": "Service_key", 
+									"type": "integer",
+									"examples": [
+										32
+									],
+									"default": 0
+								},
+								"service_id": {
+									"$id": "#root/body/metadata/account_data/service_id", 
+									"title": "Service_id", 
+									"type": "integer",
+									"examples": [
+										6
+									],
+									"default": 0
+								},
+								"service_type": {
+									"$id": "#root/body/metadata/account_data/service_type", 
+									"title": "Service_type", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"OUTBOUND"
+									],
+									"pattern": "^.*$"
+								},
+								"service_status": {
+									"$id": "#root/body/metadata/account_data/service_status", 
+									"title": "Service_status", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"ACTIVE"
+									],
+									"pattern": "^.*$"
+								},
+								"service_account_flag": {
+									"$id": "#root/body/metadata/account_data/service_account_flag", 
+									"title": "Service_account_flag", 
+									"type": "integer",
+									"examples": [
+										0
+									],
+									"default": 0
+								},
+								"send_csid": {
+									"$id": "#root/body/metadata/account_data/send_csid", 
+									"title": "Send_csid", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"Vijaykumar_outbound"
+									],
+									"pattern": "^.*$"
+								},
+								"deliver_receipts_option": {
+									"$id": "#root/body/metadata/account_data/deliver_receipts_option", 
+									"title": "Deliver_receipts_option", 
+									"type": "integer",
+									"examples": [
+										1
+									],
+									"default": 0
+								},
+								"send_message_priority": {
+									"$id": "#root/body/metadata/account_data/send_message_priority", 
+									"title": "Send_message_priority", 
+									"type": "integer",
+									"examples": [
+										1
+									],
+									"default": 0
+								},
+								"send_block_flag": {
+									"$id": "#root/body/metadata/account_data/send_block_flag", 
+									"title": "Send_block_flag", 
+									"type": "boolean",
+									"examples": [
+										false
+									],
+									"default": true
+								},
+								"broadcast_receipt_option": {
+									"$id": "#root/body/metadata/account_data/broadcast_receipt_option", 
+									"title": "Broadcast_receipt_option", 
+									"type": "integer",
+									"examples": [
+										1
+									],
+									"default": 0
+								},
+								"start_timestamp": {
+									"$id": "#root/body/metadata/account_data/start_timestamp", 
+									"title": "Start_timestamp", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"2021-12-14 15:08:15.012271"
+									],
+									"pattern": "^.*$"
+								},
+								"end_timestamp": {
+									"$id": "#root/body/metadata/account_data/end_timestamp", 
+									"title": "End_timestamp", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"2030-12-14 15:08:15.012271"
+									],
+									"pattern": "^.*$"
+								},
+								"email_addresses": {
+									"$id": "#root/body/metadata/account_data/email_addresses", 
+									"title": "Email_addresses", 
+									"type": "array",
+									"default": []
+								},
+								"service_attributes": {
+									"$id": "#root/body/metadata/account_data/service_attributes", 
+									"title": "Service_attributes", 
+									"type": "null",
+									"default": null
+								}
+							}
+						}
+,
+						"rast_pdf": {
+							"$id": "#root/body/metadata/rast_pdf", 
+							"title": "Rast_pdf", 
+							"type": "object",
+							"required": [
+								"coverpage_tiff_file",
+								"media_tiff_file",
+								"fax_tiff_file"
+							],
+							"properties": {
+								"coverpage_tiff_file": {
+									"$id": "#root/body/metadata/rast_pdf/coverpage_tiff_file", 
+									"title": "Coverpage_tiff_file", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"82d72ed3-312e-4980-a7fd-949c22f95742.tiff"
+									],
+									"pattern": "^.*$"
+								},
+								"media_tiff_file": {
+									"$id": "#root/body/metadata/rast_pdf/media_tiff_file", 
+									"title": "Media_tiff_file", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"7d925281-f1f5-4122-a952-1214d5f5c09e.tiff"
+									],
+									"pattern": "^.*$"
+								},
+								"fax_tiff_file": {
+									"$id": "#root/body/metadata/rast_pdf/fax_tiff_file", 
+									"title": "Fax_tiff_file", 
+									"type": "string",
+									"default": "",
+									"examples": [
+										"3c57a48f-9fe3-4baa-9f09-fd81f03726cd.tiff"
+									],
+									"pattern": "^.*$"
+								}
+							}
+						}
+,
+						"fssend": {
+							"$id": "#root/body/metadata/fssend", 
+							"title": "Fssend", 
+							"type": "object",
+							"required": [
+								"fax_status_code",
+								"fax_sent",
+								"attempts",
+								"attempt_logs"
+							],
+							"properties": {
+								"fax_status_code": {
+									"$id": "#root/body/metadata/fssend/fax_status_code", 
+									"title": "Fax_status_code", 
+									"type": "integer",
+									"examples": [
+										71
+									],
+									"default": 0
+								},
+								"fax_sent": {
+									"$id": "#root/body/metadata/fssend/fax_sent", 
+									"title": "Fax_sent", 
+									"type": "boolean",
+									"examples": [
+										false
+									],
+									"default": true
+								},
+								"attempts": {
+									"$id": "#root/body/metadata/fssend/attempts", 
+									"title": "Attempts", 
+									"type": "integer",
+									"examples": [
+										1
+									],
+									"default": 0
+								},
+								"attempt_logs": {
+									"$id": "#root/body/metadata/fssend/attempt_logs", 
+									"title": "Attempt_logs", 
+									"type": "array",
+									"default": [],
+									"items":{
+										"$id": "#root/body/metadata/fssend/attempt_logs/items", 
+										"title": "Items", 
+										"type": "object",
+										"required": [
+											"id",
+											"fax_status_code",
+											"last_page_sent"
+										],
+										"properties": {
+											"id": {
+												"$id": "#root/body/metadata/fssend/attempt_logs/items/id", 
+												"title": "Id", 
+												"type": "integer",
+												"examples": [
+													0
+												],
+												"default": 0
+											},
+											"fax_status_code": {
+												"$id": "#root/body/metadata/fssend/attempt_logs/items/fax_status_code", 
+												"title": "Fax_status_code", 
+												"type": "integer",
+												"examples": [
+													71
+												],
+												"default": 0
+											},
+											"last_page_sent": {
+												"$id": "#root/body/metadata/fssend/attempt_logs/items/last_page_sent", 
+												"title": "Last_page_sent", 
+												"type": "integer",
+												"examples": [
+													0
+												],
+												"default": 0
+											}
+										}
+									}
+
+								}
+							}
+						}
+,
+						"send_router": {
+							"$id": "#root/body/metadata/send_router", 
+							"title": "Send_router", 
+							"type": "object",
+							"required": [
+								"retry_count",
+								"max_retry"
+							],
+							"properties": {
+								"retry_count": {
+									"$id": "#root/body/metadata/send_router/retry_count", 
+									"title": "Retry_count", 
+									"type": "integer",
+									"examples": [
+										1
+									],
+									"default": 0
+								},
+								"max_retry": {
+									"$id": "#root/body/metadata/send_router/max_retry", 
+									"title": "Max_retry", 
+									"type": "integer",
+									"examples": [
+										3
+									],
+									"default": 0
+								}
+							}
+						}
+
+					}
+				}
+,
+				"workflow_events": {
+					"$id": "#root/body/workflow_events", 
+					"title": "Workflow_events", 
+					"type": "array",
+					"default": []
+				}
+			}
+		}
+
+	}
+}

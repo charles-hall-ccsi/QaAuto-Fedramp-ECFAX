@@ -1,0 +1,7 @@
+node_modules/
+reports/
+coverage/
+.nyc_output/
+.git/
+**/ivalice_out/
+.env
