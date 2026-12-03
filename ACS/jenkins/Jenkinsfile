@@ -11,7 +11,7 @@ pipeline {
         label "linux_myfax"
     }
     tools {
-        nodejs "12.14.1"
+        nodejs "26.14.0"
     }
     parameters {
         string(

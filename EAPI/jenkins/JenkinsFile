@@ -10,7 +10,7 @@ pipeline {
         label "linux_eapi"
     }
     tools {
-        nodejs "12.14.1"
+        nodejs "26.14.0"
     }
     parameters {
         string(

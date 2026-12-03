@@ -1,7 +1,7 @@
 # Unified image for the QaAuto-Fedramp-ECFAX monorepo.
 # Select which module suite runs by default with the MODULE and SUITE build args:
 #   docker build --build-arg MODULE=acs --build-arg SUITE=smoke -t ecfax-qa .
-FROM node:20-alpine
+FROM node:26.14.0-alpine
 
 # native deps for canvas / sharp / pdf+tiff comparison used by IRIS and INBOUND
 RUN apk add --no-cache \
